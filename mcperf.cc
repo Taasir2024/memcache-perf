@@ -1331,9 +1331,7 @@ void do_mcperf(const vector<string>& servers, options_t& options,
       //#ifdef USE_CLOCK_GETTIME
       //      now = get_time();
       //#else
-      struct timeval now_tv;
-      event_base_gettimeofday_cached(base, &now_tv);
-      now = tv_to_double(&now_tv);
+      now = get_time();
       //#endif
 
       bool restart = false;
@@ -1443,9 +1441,7 @@ void do_mcperf(const vector<string>& servers, options_t& options,
     //#if USE_CLOCK_GETTIME
     //    now = get_time();
     //#else
-    struct timeval now_tv;
-    event_base_gettimeofday_cached(base, &now_tv);
-    now = tv_to_double(&now_tv);
+    now = get_time();
     //#endif
 
     bool restart = false;
@@ -1674,4 +1670,3 @@ facilisis et.)";
     cursor += max;
   }
 }
-

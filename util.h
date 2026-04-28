@@ -16,12 +16,15 @@ inline void double_to_tv(double val, struct timeval *tv) {
   tv->tv_usec = usecs;
 }
 
-inline double get_time_accurate() {
-#if USE_CLOCK_GETTIME
+inline double ts_to_double(const struct timespec *ts) {
+  return ts->tv_sec + (double) ts->tv_nsec / 1000000000;
+}
+
+inline double get_monotonic_time() {
+#if defined(CLOCK_MONOTONIC)
   struct timespec ts;
-  clock_gettime(CLOCK_MONOTONIC_RAW, &ts);
-  //  clock_gettime(CLOCK_REALTIME, &ts);
-  return ts.tv_sec + (double) ts.tv_nsec / 1000000000;
+  clock_gettime(CLOCK_MONOTONIC, &ts);
+  return ts_to_double(&ts);
 #else
   struct timeval tv;
   gettimeofday(&tv, NULL);
@@ -29,17 +32,12 @@ inline double get_time_accurate() {
 #endif
 }
 
+inline double get_time_accurate() {
+  return get_monotonic_time();
+}
+
 inline double get_time() {
-  //#if USE_CLOCK_GETTIME
-  //  struct timespec ts;
-  //  clock_gettime(CLOCK_MONOTONIC_RAW, &ts);
-  //  //  clock_gettime(CLOCK_REALTIME, &ts);
-  //  return ts.tv_sec + (double) ts.tv_nsec / 1000000000;
-  //#else
-  struct timeval tv;
-  gettimeofday(&tv, NULL);
-  return tv_to_double(&tv);
-  //#endif
+  return get_monotonic_time();
 }
 
 void sleep_time(double duration);
